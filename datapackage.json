@@ -1,0 +1,167 @@
+{
+  "name": "burgundy-harvest-dates",
+  "title": "Burgundy Grape Harvest Dates since 1370",
+  "description": "The 2003 Pinot Noir harvest in Burgundy began on 19 August, the earliest in more than six centuries of records and eight days ahead of the previous record, set in 1523; harvests from 1988 to 2003 came about nine days earlier than the long-run average. The date of the grape harvest in Burgundy every year from 1370 to 2003, with the April-August temperature reconstructed from it, from Chuine et al. (2004) via NOAA's paleoclimate archive.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.ncei.noaa.gov/pub/data/paleo/historical/france/burgundy2004.txt",
+      "title": "NOAA NCEI World Data Service for Paleoclimatology: openly accessible, no use restriction stated; cite Chuine et al. (2004) and Data Contribution Series 2005-007"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chuine, I., P. Yiou, N. Viovy, B. Seguin, V. Daux and E. Le Roy Ladurie (2004), Grape ripening as a past climate indicator, Nature 432: 289-290; data: IGBP PAGES/World Data Center for Paleoclimatology Data Contribution Series 2005-007, NOAA",
+      "path": "https://www.ncei.noaa.gov/pub/data/paleo/historical/france/burgundy2004.txt"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "harvest-dates",
+      "path": "data/harvest-dates.csv",
+      "title": "Burgundy Pinot Noir harvest dates and April-August temperature, 1370-2003",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "harvest_days_after_sep_1",
+            "type": "number",
+            "description": "Start of the Pinot Noir grape harvest in Burgundy, days after 1 September (negative values are August); blank for 1978, which has no value."
+          },
+          {
+            "name": "harvest_date",
+            "type": "string",
+            "description": "The same as a calendar date, MM-DD (rounded to the nearest day)."
+          },
+          {
+            "name": "temperature_anomaly_c",
+            "type": "number",
+            "description": "April-August temperature in Dijon reconstructed from the harvest dates with a grape phenology model, difference from the 1960-1989 average, degrees C."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "harvest",
+      "title": "Burgundy's 2003 grape harvest was the earliest since 1370",
+      "description": "Start of the Pinot Noir harvest in Burgundy, days after 1 September (lower is earlier), each year 1370-2003, with the 30-year moving average (Chuine et al. 2004).",
+      "resources": [
+        "harvest-dates"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.harvest_days_after_sep_1 != null && datum.harvest_days_after_sep_1 !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.harvest_days_after_sep_1)",
+            "as": "days"
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "days",
+                "as": "avg30"
+              }
+            ],
+            "sort": [
+              {
+                "field": "yr"
+              }
+            ],
+            "frame": [
+              -29,
+              0
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 10,
+              "color": "#9ca3af"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1370,
+                    2003
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "tickCount": 12
+                }
+              },
+              "y": {
+                "field": "days",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Harvest start, days after 1 September"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "harvest_date",
+                  "title": "Harvest began (MM-DD)"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#7f1d1d",
+              "strokeWidth": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "avg30",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
