@@ -114,7 +114,8 @@
                   "domain": [
                     1370,
                     2003
-                  ]
+                  ],
+                  "nice": false
                 },
                 "axis": {
                   "title": null,
@@ -152,7 +153,14 @@
             "encoding": {
               "x": {
                 "field": "yr",
-                "type": "quantitative"
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    1370,
+                    2003
+                  ],
+                  "nice": false
+                }
               },
               "y": {
                 "field": "avg30",
