@@ -104,7 +104,7 @@
               "type": "point",
               "filled": true,
               "size": 10,
-              "color": "#9ca3af"
+              "color": "#8b929d"
             },
             "encoding": {
               "x": {
@@ -147,7 +147,7 @@
           {
             "mark": {
               "type": "line",
-              "color": "#7f1d1d",
+              "color": "#111827",
               "strokeWidth": 2
             },
             "encoding": {
