@@ -59,7 +59,7 @@
     {
       "name": "harvest",
       "title": "Burgundy's 2003 grape harvest was the earliest since 1370",
-      "description": "Start of the Pinot Noir harvest in Burgundy, days after 1 September (lower is earlier), each year 1370-2003, with the 30-year moving average (Chuine et al. 2004).",
+      "description": "Start of the Pinot Noir harvest in Burgundy, days after 1 September (lower is earlier), each year 1370-2003, with the trailing 30-year average (Chuine et al. 2004).",
       "resources": [
         "harvest-dates"
       ],

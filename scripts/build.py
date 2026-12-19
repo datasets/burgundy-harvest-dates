@@ -4,6 +4,7 @@ https://www.ncei.noaa.gov/pub/data/paleo/historical/france/burgundy2004.txt
 Writes data/harvest-dates.csv. Standard library only. Run: python3 scripts/build.py
 """
 import csv
+import math
 import re
 from datetime import date, timedelta
 from pathlib import Path
@@ -32,9 +33,9 @@ def main():
     with open(ROOT / "data" / "harvest-dates.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["year", "harvest_days_after_sep_1", "harvest_date", "temperature_anomaly_c"])
-        for y in sorted(set(h) | set(t)):
+        for y in range(min(h), max(h) + 1):  # every year, so a year without a date (1978) has an empty row
             d = h.get(y)
-            day = (date(y, 9, 1) + timedelta(days=round(d))).isoformat()[5:] if d is not None else ""
+            day = (date(y, 9, 1) + timedelta(days=math.floor(d + 0.5))).isoformat()[5:] if d is not None else ""
             w.writerow([y, "" if d is None else f"{d:g}", day, "" if y not in t else f"{t[y]:g}"])
     print(f"{len(h)} harvest years, {len(t)} temperature years")
 
