@@ -1,4 +1,4 @@
-In 2003 the Pinot Noir harvest in Burgundy began on 19 August, the earliest in more than six centuries of records and eight days ahead of the previous record, set in 1523. From 1988 to 2003 the harvest came on average about nine days earlier than it had from 1370 to 1987. This dataset gives the date the grape harvest began in Burgundy every year from 1370 to 2003, compiled from village and town records, with the April-August temperature that scientists reconstructed from it.
+In 2003 the Pinot Noir harvest in Burgundy began on 19 August, the earliest in more than six centuries of records and eight days ahead of the previous record, set in 1523. From 1988 to 2003 the harvest came on average about nine days earlier than it had from 1370 to 1987. The series stops in 2003, so it does not show the hot summers since. This dataset gives the date the grape harvest began in Burgundy every year from 1370 to 2003, compiled from village and town records, with the April-August temperature that scientists reconstructed from it.
 
 ## What stands out
 
