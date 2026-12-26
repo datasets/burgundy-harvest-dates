@@ -1,8 +1,9 @@
-In 2003 the Pinot Noir harvest in Burgundy began on 19 August, the earliest in more than six centuries of records and eight days ahead of the previous record, set in 1523. From 1988 to 2003 the harvest came on average about nine days earlier than it had from 1370 to 1987. The series stops in 2003, so it does not show the hot summers since. This dataset gives the date the grape harvest began in Burgundy every year from 1370 to 2003, compiled from village and town records, with the April-August temperature that scientists reconstructed from it.
+In 2003 the Pinot Noir harvest in Burgundy began on 19 August, the earliest in more than six centuries of records. Some of the older dates are wrong, so don't rely on a single early year (see below). From 1988 to 2003 the harvest came on average about nine days earlier than it had from 1370 to 1987. The series stops in 2003, so it does not show the hot summers since. This dataset gives the date the grape harvest began in Burgundy every year from 1370 to 2003, compiled from village and town records, with the April-August temperature that scientists reconstructed from it.
 
 ## What stands out
 
-- **Harvest dates track summer heat**: the five earliest harvests, 2003, 1523, 1473, 1893 and 1420, are also the hottest summers in the reconstruction.
+- **Some older dates are wrong.** Historians who went back to the Dijon archives [found errors of more than 20 days](https://cp.copernicus.org/articles/15/1485/2019/) in the published dates for seven years: 1448, 1522, 1523, 1540, 1659, 1660 and 1842. Dijon is the longest series used here. This file has 1540 on 5 October; the archives say 3 September. It also has 1523 as the second earliest harvest, on 27 August; in the historians' own record for nearby Beaune, the second earliest is 1556.
+- **The temperatures are not separate evidence of hot summers.** They are worked out from the harvest dates, so an early harvest always shows up as a hot summer.
 - **The latest harvest began on 27 October 1436.** The harvest of 1816, the "year without a summer" after the eruption of Tambora, began on 26 October.
 - **For six centuries the harvest usually began in late September**, on average 27 days after 1 September.
 
